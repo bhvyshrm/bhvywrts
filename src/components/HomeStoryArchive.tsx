@@ -10,7 +10,7 @@ interface HomeStoryArchiveProps {
 
 function SkeletonCard() {
   return (
-    <div className="flex flex-col h-full rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/10 bg-[#091825]/50 animate-pulse">
+    <div className="flex flex-col h-full rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/10 bg-[#0D0D0D] animate-pulse">
       <div className="aspect-[16/10] w-full bg-white/[0.04]" />
       <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
         <div>
@@ -39,7 +39,7 @@ export function HomeStoryArchive({ stories, loading = false }: HomeStoryArchiveP
         <h1 className="font-[var(--font-instrument-serif)] text-4xl sm:text-5xl md:text-6xl text-white font-normal tracking-tight drop-shadow-sm">
           Stories
         </h1>
-        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#DCE5EC]/80 font-normal tracking-wide">
+        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#B3B3B3] font-normal tracking-wide">
           Words, collected over time.
         </p>
       </div>
@@ -63,7 +63,7 @@ export function HomeStoryArchive({ stories, loading = false }: HomeStoryArchiveP
         </div>
       ) : (
         <div className="text-center py-20">
-          <p className="text-sm text-[#DCE5EC]/60">No published stories yet.</p>
+          <p className="text-sm text-[#777777]">No published stories yet.</p>
         </div>
       )}
     </section>

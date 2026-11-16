@@ -114,20 +114,20 @@ export function CollectionDetailView({ slug }: { slug: string }) {
   const grouped = useMemo(() => groupByDate(stories), [stories])
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-[#000000]">
       <ReadingProgress />
       <Navbar />
       <main id="main-content" className="pt-32 md:pt-40">
         <div className="max-w-[1560px] 2xl:max-w-[1740px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pb-16">
           {!collection ? (
-            <div className="text-center py-24 glass-card rounded-[32px] p-8 max-w-lg mx-auto">
-              <Moon className="w-10 h-10 text-[var(--muted)] mx-auto mb-4 opacity-40" />
-              <p className="text-lg font-[var(--font-instrument-serif)] text-[var(--foreground-secondary)]">
+            <div className="text-center py-24 bg-[#0D0D0D] border border-white/10 rounded-[32px] p-8 max-w-lg mx-auto">
+              <Moon className="w-10 h-10 text-[#777777] mx-auto mb-4 opacity-40" />
+              <p className="text-lg font-[var(--font-instrument-serif)] text-[#B3B3B3]">
                 This collection hasn&apos;t been opened yet.
               </p>
               <Link
                 href="/collections"
-                className="inline-flex items-center gap-1.5 text-xs text-foreground mt-5 px-4 py-2 rounded-full glass-pill hover:scale-105 transition-all"
+                className="inline-flex items-center gap-1.5 text-xs text-white mt-5 px-4 py-2 rounded-full bg-[#171717] border border-white/10 hover:bg-[#222222] transition-all"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back to collections
@@ -140,36 +140,31 @@ export function CollectionDetailView({ slug }: { slug: string }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="glass-card rounded-[32px] md:rounded-[36px] p-8 md:p-12 text-center mb-14 max-w-3xl mx-auto relative overflow-hidden"
+                className="bg-[#0D0D0D] border border-white/10 rounded-[32px] md:rounded-[36px] p-8 md:p-12 text-center mb-14 max-w-3xl mx-auto relative overflow-hidden"
               >
-                <div
-                  className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full blur-[90px] opacity-20 pointer-events-none"
-                  style={{ backgroundColor: COLLECTION_ACCENTS[collection] || "var(--accent)" }}
-                />
                 <Link
                   href="/collections"
-                  className="inline-flex items-center gap-1.5 text-xs text-[var(--foreground-secondary)] hover:text-foreground transition-all mb-6 px-3.5 py-1.5 rounded-full glass-pill"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#B3B3B3] hover:text-white transition-all mb-6 px-3.5 py-1.5 rounded-full bg-[#171717] border border-white/10"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   All collections
                 </Link>
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <Moon
-                    className="w-4 h-4"
-                    style={{ color: COLLECTION_ACCENTS[collection] }}
+                    className="w-4 h-4 text-white"
                     aria-hidden="true"
                   />
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-[var(--muted)] font-[var(--font-grotesk)]">
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-[#777777] font-[var(--font-grotesk)]">
                     Collection
                   </span>
                 </div>
-                <h1 className="text-4xl md:text-6xl text-foreground font-[var(--font-instrument-serif)] tracking-tight">
+                <h1 className="text-4xl md:text-6xl text-white font-[var(--font-instrument-serif)] tracking-tight">
                   {collection}
                 </h1>
-                <p className="text-sm md:text-base text-[var(--foreground-secondary)] mt-4 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm md:text-base text-[#B3B3B3] mt-4 max-w-md mx-auto leading-relaxed">
                   {COLLECTION_DESCRIPTIONS[collection]}
                 </p>
-                <div className="inline-flex items-center gap-2 mt-5 px-3 py-1 rounded-full bg-white/[0.04] dark:bg-white/[0.06] border border-white/10 text-xs text-[var(--muted)] font-[var(--font-grotesk)]">
+                <div className="inline-flex items-center gap-2 mt-5 px-3 py-1 rounded-full bg-[#0A0A0A] border border-white/10 text-xs text-[#777777] font-[var(--font-grotesk)]">
                   <span>
                     {stories.length} {stories.length === 1 ? "story" : "stories"}
                   </span>
@@ -181,16 +176,16 @@ export function CollectionDetailView({ slug }: { slug: string }) {
               {loading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {Array.from({ length: 3 }).map((_, i) => (
-                    <div key={i} className="h-80 rounded-[28px] skeleton" />
+                    <div key={i} className="h-80 rounded-[28px] bg-[#0D0D0D] border border-white/10 animate-pulse" />
                   ))}
                 </div>
               ) : stories.length === 0 ? (
                 <div className="text-center py-24">
-                  <Feather className="w-10 h-10 text-[var(--muted)] mx-auto mb-4 opacity-40" />
-                  <p className="text-lg font-[var(--font-instrument-serif)] text-[var(--foreground-secondary)]">
+                  <Feather className="w-10 h-10 text-[#777777] mx-auto mb-4 opacity-40" />
+                  <p className="text-lg font-[var(--font-instrument-serif)] text-[#B3B3B3]">
                     Nothing has been written here yet.
                   </p>
-                  <p className="text-sm text-[var(--muted)] mt-2">
+                  <p className="text-sm text-[#777777] mt-2">
                     This collection is still waiting for its first story.
                   </p>
                 </div>
@@ -199,21 +194,21 @@ export function CollectionDetailView({ slug }: { slug: string }) {
                   {grouped.years.map((yearGroup) => (
                     <section key={yearGroup.year}>
                       <div className="flex items-center gap-4 mb-7">
-                        <h2 className="font-[var(--font-instrument-serif)] text-2xl md:text-3xl text-foreground">
+                        <h2 className="font-[var(--font-instrument-serif)] text-2xl md:text-3xl text-white">
                           {yearGroup.year}
                         </h2>
-                        <span className="h-px flex-1 bg-gradient-to-r from-[var(--border-strong)] to-transparent" />
+                        <span className="h-px flex-1 bg-white/10" />
                       </div>
 
                       <div className="space-y-10">
                         {yearGroup.months.map((monthGroup) => (
                           <div key={`${yearGroup.year}-${monthGroup.month}`}>
                             <div className="flex items-center gap-3 mb-5">
-                              <h3 className="text-[11px] uppercase tracking-[0.25em] text-[var(--foreground-secondary)] font-[var(--font-grotesk)]">
+                              <h3 className="text-[11px] uppercase tracking-[0.25em] text-[#B3B3B3] font-[var(--font-grotesk)]">
                                 {monthGroup.label}
                               </h3>
-                              <span className="w-0.5 h-0.5 rounded-full bg-[var(--muted)]" />
-                              <span className="text-[11px] text-[var(--muted)] font-[var(--font-grotesk)]">
+                              <span className="w-0.5 h-0.5 rounded-full bg-white/20" />
+                              <span className="text-[11px] text-[#777777] font-[var(--font-grotesk)]">
                                 {monthGroup.stories.length} {monthGroup.stories.length === 1 ? "story" : "stories"}
                               </span>
                             </div>
@@ -232,10 +227,10 @@ export function CollectionDetailView({ slug }: { slug: string }) {
                   {grouped.undated.length > 0 && (
                     <section>
                       <div className="flex items-center gap-4 mb-7">
-                        <h2 className="font-[var(--font-instrument-serif)] text-2xl md:text-3xl text-foreground">
+                        <h2 className="font-[var(--font-instrument-serif)] text-2xl md:text-3xl text-white">
                           Undated
                         </h2>
-                        <span className="h-px flex-1 bg-gradient-to-r from-[var(--border-strong)] to-transparent" />
+                        <span className="h-px flex-1 bg-white/10" />
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-7 xl:gap-8">
                         {grouped.undated.map((story, i) => (

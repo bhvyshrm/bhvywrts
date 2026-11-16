@@ -46,17 +46,17 @@ export const HomeStoryCard = memo(function HomeStoryCard({
     <Link
       href={`/stories/${encodeURIComponent(story.slug.trim())}`}
       aria-label={`Read story: ${story.title}`}
-      className="group flex flex-col h-full rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/15 bg-[#091825]/65 hover:bg-[#091825]/85 hover:border-white/30 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#8CCDF2] focus-visible:outline-offset-2 backdrop-blur-md max-md:backdrop-blur-none hover:shadow-[0_20px_50px_rgba(9,24,37,0.5)] md:hover:-translate-y-1 select-none"
+      className="group flex flex-col h-full rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/10 bg-[#0D0D0D] hover:bg-[#171717] hover:border-white/20 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-white/50 focus-visible:outline-offset-2 md:hover:-translate-y-0.5 select-none"
     >
-      {/* 1. Cover Image or Visual Coastal Motif */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#091825] shrink-0 border-b border-white/10">
+      {/* 1. Cover Image or Clean AMOLED Surface */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0A0A] shrink-0 border-b border-white/10">
         {/* Subtle Specular Top Reflection */}
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none z-20" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none z-20" />
 
         {hasImage ? (
           <>
             {!imageLoaded && (
-              <div className="absolute inset-0 skeleton bg-white/[0.06] animate-pulse" />
+              <div className="absolute inset-0 skeleton bg-white/[0.04] animate-pulse" />
             )}
             <img
               src={story.coverImage!}
@@ -81,24 +81,18 @@ export const HomeStoryCard = memo(function HomeStoryCard({
             />
           </>
         ) : (
-          <div
-            className="w-full h-full flex items-center justify-center relative"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(18, 61, 90, 0.65) 0%, rgba(9, 24, 37, 0.95) 100%)",
-            }}
-          >
-            <BookOpen className="w-8 h-8 text-[#8CCDF2]/30" />
+          <div className="w-full h-full flex items-center justify-center relative bg-[#0A0A0A]">
+            <BookOpen className="w-8 h-8 text-[#777777]/40" />
           </div>
         )}
 
         {/* Ambient Vignette for Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#091825]/90 via-black/20 to-black/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-black/25 to-transparent pointer-events-none" />
 
         {/* Category Badge & Action Arrow Overlaid on Image */}
         <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none z-10">
           {story.category ? (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.18em] font-medium text-[#8CCDF2] bg-[#091825]/85 border border-white/20 backdrop-blur-xs shadow-xs pointer-events-auto">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.18em] font-medium text-[#B3B3B3] bg-[#111111]/90 border border-white/10 shadow-xs pointer-events-auto">
               {story.category}
             </span>
           ) : (
@@ -107,9 +101,9 @@ export const HomeStoryCard = memo(function HomeStoryCard({
 
           <div
             aria-hidden="true"
-            className="w-7 h-7 rounded-full bg-[#091825]/60 border border-white/20 flex items-center justify-center text-white/80 group-hover:text-white group-hover:border-white/40 group-hover:bg-[#091825]/85 transition-all pointer-events-auto shadow-xs"
+            className="w-7 h-7 rounded-full bg-[#111111]/90 border border-white/10 flex items-center justify-center text-[#B3B3B3] group-hover:text-white group-hover:border-white/30 group-hover:bg-[#171717] transition-all pointer-events-auto shadow-xs"
           >
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#8CCDF2] transition-transform md:group-hover:translate-x-0.5 md:group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#B3B3B3] group-hover:text-white transition-transform md:group-hover:translate-x-0.5 md:group-hover:-translate-y-0.5" />
           </div>
         </div>
       </div>
@@ -118,34 +112,34 @@ export const HomeStoryCard = memo(function HomeStoryCard({
       <div className="flex flex-col flex-1 justify-between p-5 sm:p-5.5">
         <div>
           {/* Metadata line: Reading Time & Publication Date */}
-          <div className="flex items-center gap-2 text-[11px] text-[#DCE5EC]/70 font-[var(--font-grotesk)]">
+          <div className="flex items-center gap-2 text-[11px] text-[#777777] font-[var(--font-grotesk)]">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3 h-3 text-[#8CCDF2]" />
+              <Clock className="w-3 h-3 text-[#777777]" />
               <span>{readingTime} min read</span>
             </span>
             {formattedDate && (
               <>
-                <span className="w-1 h-1 rounded-full bg-white/25" />
+                <span className="w-1 h-1 rounded-full bg-white/20" />
                 <span>{formattedDate}</span>
               </>
             )}
           </div>
 
           {/* Story Title */}
-          <h2 className="font-[var(--font-instrument-serif)] text-2xl sm:text-[25px] text-white font-normal leading-[1.22] tracking-tight group-hover:text-[#F8FBFF] mt-2.5 transition-colors line-clamp-2">
+          <h2 className="font-[var(--font-instrument-serif)] text-2xl sm:text-[25px] text-white font-normal leading-[1.22] tracking-tight mt-2.5 transition-colors line-clamp-2">
             {story.title}
           </h2>
 
           {/* Story Excerpt if present */}
           {story.excerpt && (
-            <p className="text-xs sm:text-[13px] text-[#DCE5EC]/85 leading-relaxed line-clamp-2 mt-2 font-[var(--font-source-serif)] font-normal">
+            <p className="text-xs sm:text-[13px] text-[#B3B3B3] leading-relaxed line-clamp-2 mt-2 font-[var(--font-source-serif)] font-normal">
               {story.excerpt}
             </p>
           )}
         </div>
 
         {/* Card Footer Link */}
-        <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-medium text-[#8CCDF2] group-hover:text-white transition-colors font-[var(--font-grotesk)]">
+        <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-medium text-[#B3B3B3] group-hover:text-white transition-colors font-[var(--font-grotesk)]">
           <span>Read story</span>
           <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
         </div>

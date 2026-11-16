@@ -86,10 +86,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`dark ${inter.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${sourceSerif.variable} ${greatVibes.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen antialiased bg-transparent text-foreground">
+      <body className="min-h-screen antialiased bg-[#000000] text-foreground">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#8CCDF2] focus:text-[#091825] focus:font-semibold focus:shadow-lg focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-black focus:font-semibold focus:shadow-lg focus:outline-none"
         >
           Skip to content
         </a>

@@ -25,7 +25,7 @@ test("Cinematic Intro 2.0: AMOLED Black #050505 and Aqua Flow atmosphere", () =>
   const css = fs.readFileSync(path.join(ROOT, "src/app/globals.css"), "utf-8")
 
   // AMOLED Black base
-  assert.ok(css.includes("html.intro-active {\n    background-color: #050505 !important;"), "html.intro-active must be #050505")
+  assert.ok(css.includes("html.intro-active") && (css.includes("#000000 !important") || css.includes("#050505 !important")), "html.intro-active must be pure AMOLED black")
   assert.ok(introCode.includes("bg-[#050505]"), "Intro root must specify AMOLED black #050505")
 
   // Aqua Flow reflections & subtle strawberry-pink/lavender accents

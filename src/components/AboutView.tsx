@@ -49,19 +49,9 @@ export function AboutView() {
   }, [])
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-[#000000]">
       <ReadingProgress />
       <Navbar />
-
-      {/* Ambient background glow */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full blur-[140px] opacity-[0.09]"
-          style={{
-            background: "radial-gradient(circle, #8ccdf2 0%, #176b9c 50%, transparent 70%)",
-          }}
-        />
-      </div>
 
       <main id="main-content" className="relative z-10 pt-28 md:pt-36 pb-16">
         <div className="max-w-3xl mx-auto px-5 sm:px-6 md:px-8">
@@ -72,7 +62,7 @@ export function AboutView() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-14 md:mb-16"
           >
-            <p className="text-[10px] uppercase tracking-[0.32em] text-[#8CCDF2] font-semibold mb-3">
+            <p className="text-[10px] uppercase tracking-[0.32em] text-[#B3B3B3] font-semibold mb-3">
               About
             </p>
             <h1 className="text-4xl md:text-5.5xl text-white font-[var(--font-instrument-serif)] tracking-tight drop-shadow-sm">
@@ -85,10 +75,10 @@ export function AboutView() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-card rounded-[24px] md:rounded-[32px] p-7 sm:p-10 md:p-12 border border-[var(--border)] shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
+            className="bg-[#0D0D0D] rounded-[24px] md:rounded-[32px] p-7 sm:p-10 md:p-12 border border-white/10"
           >
-            <div className="font-[var(--font-source-serif)] text-[16px] md:text-[17.5px] leading-[1.85] text-[var(--foreground-secondary)] space-y-6">
-              <p className="text-foreground text-2xl md:text-3xl font-[var(--font-instrument-serif)]">
+            <div className="font-[var(--font-source-serif)] text-[16px] md:text-[17.5px] leading-[1.85] text-[#B3B3B3] space-y-6">
+              <p className="text-white text-2xl md:text-3xl font-[var(--font-instrument-serif)]">
                 Dear Reader,
               </p>
               <p>
@@ -109,7 +99,7 @@ export function AboutView() {
                 is out.
               </p>
               <div className="pt-2">
-                <p className="font-[var(--font-great-vibes)] text-3.5xl md:text-4.5xl gradient-logo">
+                <p className="font-[var(--font-great-vibes)] text-3.5xl md:text-4.5xl text-white">
                   Bhavya
                 </p>
               </div>
@@ -124,19 +114,19 @@ export function AboutView() {
             transition={{ duration: 0.7 }}
             className="grid grid-cols-2 gap-4 mt-8"
           >
-            <div className="glass-card rounded-[22px] md:rounded-[26px] p-6 text-center border border-white/20">
-              <Feather className="w-5 h-5 text-[#8CCDF2] mx-auto mb-2.5" />
+            <div className="bg-[#0D0D0D] rounded-[22px] md:rounded-[26px] p-6 text-center border border-white/10">
+              <Feather className="w-5 h-5 text-[#B3B3B3] mx-auto mb-2.5" />
               <p className="font-[var(--font-instrument-serif)] text-3xl md:text-4xl text-white">
                 {loading ? "—" : storyCount}
               </p>
-              <p className="text-xs text-[#DCE5EC] mt-1.5 font-[var(--font-grotesk)]">Stories written</p>
+              <p className="text-xs text-[#777777] mt-1.5 font-[var(--font-grotesk)]">Stories written</p>
             </div>
-            <div className="glass-card rounded-[22px] md:rounded-[26px] p-6 text-center border border-white/20">
-              <BookOpen className="w-5 h-5 text-[#8CCDF2] mx-auto mb-2.5" />
+            <div className="bg-[#0D0D0D] rounded-[22px] md:rounded-[26px] p-6 text-center border border-white/10">
+              <BookOpen className="w-5 h-5 text-[#B3B3B3] mx-auto mb-2.5" />
               <p className="font-[var(--font-instrument-serif)] text-3xl md:text-4xl text-white">
                 {loading ? "—" : wordCount.toLocaleString()}
               </p>
-              <p className="text-xs text-[#DCE5EC] mt-1.5 font-[var(--font-grotesk)]">Words published</p>
+              <p className="text-xs text-[#777777] mt-1.5 font-[var(--font-grotesk)]">Words published</p>
             </div>
           </motion.div>
 
@@ -148,10 +138,10 @@ export function AboutView() {
             transition={{ duration: 0.8 }}
             className="mt-14"
           >
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#8CCDF2] font-semibold mb-7">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#B3B3B3] font-semibold mb-7">
               The Road So Far
             </p>
-            <div className="space-y-7 relative before:absolute before:left-[7px] before:top-1 before:bottom-1 before:w-px before:bg-white/20">
+            <div className="space-y-7 relative before:absolute before:left-[7px] before:top-1 before:bottom-1 before:w-px before:bg-white/10">
               {TIMELINE.map((item, i) => (
                 <motion.div
                   key={item.year}
@@ -161,9 +151,9 @@ export function AboutView() {
                   transition={{ duration: 0.5, delay: i * 0.05 }}
                   className="relative pl-8"
                 >
-                  <span className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-[#091825] bg-[#8CCDF2] shadow-[0_0_10px_rgba(140,205,242,0.6)]" />
+                  <span className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-[#000000] bg-white" />
                   <h3 className="font-[var(--font-instrument-serif)] text-xl text-white">{item.year}</h3>
-                  <p className="text-xs sm:text-sm text-[#DCE5EC] mt-1 leading-relaxed">{item.text}</p>
+                  <p className="text-xs sm:text-sm text-[#B3B3B3] mt-1 leading-relaxed">{item.text}</p>
                 </motion.div>
               ))}
             </div>
@@ -175,17 +165,17 @@ export function AboutView() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8 }}
-            className="mt-14 glass-card rounded-[24px] md:rounded-[28px] p-7 md:p-9 border border-white/20"
+            className="mt-14 bg-[#0D0D0D] rounded-[24px] md:rounded-[28px] p-7 md:p-9 border border-white/10"
           >
-            <Quote className="w-6 h-6 text-[#8CCDF2] mb-3 opacity-80" />
+            <Quote className="w-6 h-6 text-[#B3B3B3] mb-3 opacity-80" />
             <p className="font-[var(--font-instrument-serif)] italic text-xl md:text-2xl text-white leading-relaxed">
               &ldquo;A story is a room you build so someone else can rest in it.&rdquo;
             </p>
-            <div className="mt-5 pt-5 border-t border-white/15">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-[#8CCDF2] mb-2 font-medium">
+            <div className="mt-5 pt-5 border-t border-white/10">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-[#B3B3B3] mb-2 font-medium">
                 Writing Philosophy
               </p>
-              <p className="text-xs sm:text-sm text-[#DCE5EC] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#B3B3B3] leading-relaxed">
                 Write like no one is reading. Edit like everyone will. Keep the heart of it, always.
               </p>
             </div>
@@ -199,13 +189,13 @@ export function AboutView() {
             transition={{ duration: 0.8 }}
             className="mt-14 text-center"
           >
-            <Sparkles className="w-5 h-5 text-[#8CCDF2] mx-auto mb-3" />
-            <p className="font-[var(--font-instrument-serif)] italic text-lg text-[#DCE5EC]">
+            <Sparkles className="w-5 h-5 text-[#B3B3B3] mx-auto mb-3" />
+            <p className="font-[var(--font-instrument-serif)] italic text-lg text-[#B3B3B3]">
               If you made it this far, maybe read one.
             </p>
             <Link
               href="/stories"
-              className="inline-flex items-center gap-2 rounded-full bg-white text-[#091825] text-xs sm:text-sm font-medium px-6 py-3 mt-5 hover:bg-[#F8FBFF] hover:shadow-[0_0_24px_rgba(140,205,242,0.4)] transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full bg-white text-black text-xs sm:text-sm font-medium px-6 py-3 mt-5 hover:bg-neutral-200 transition-all shadow-sm active:scale-95"
             >
               <span>Browse the journal</span>
               <ArrowRight className="w-3.5 h-3.5" />

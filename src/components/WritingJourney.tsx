@@ -237,14 +237,14 @@ export default function WritingJourney() {
     return (
       <div className="relative">
         <div className="max-w-5xl xl:max-w-6xl mx-auto px-5 md:px-8 pt-32 md:pt-40 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#8CCDF2] font-semibold">
-            <Moon className="w-3 h-3" />
+          <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#B3B3B3] font-semibold">
+            <Moon className="w-3 h-3 text-white" />
             Writing Journey
           </div>
-          <h1 className="font-[var(--font-instrument-serif)] text-3xl md:text-4xl text-foreground leading-tight">
+          <h1 className="font-[var(--font-instrument-serif)] text-3xl md:text-4xl text-white leading-tight">
             Your writing journey starts here.
           </h1>
-          <p className="text-[var(--foreground-secondary)] max-w-md mx-auto leading-relaxed">
+          <p className="text-[#B3B3B3] max-w-md mx-auto leading-relaxed">
             Every story will eventually leave a little mark on this timeline.
           </p>
         </div>
@@ -263,29 +263,29 @@ export default function WritingJourney() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-4"
           >
-            <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#8CCDF2] font-semibold">
-              <Moon className="w-3 h-3" />
+            <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#B3B3B3] font-semibold">
+              <Moon className="w-3 h-3 text-white" />
               Writing Journey
             </div>
-            <h1 className="font-[var(--font-instrument-serif)] text-3xl md:text-4xl lg:text-5xl text-foreground leading-[1.15]">
+            <h1 className="font-[var(--font-instrument-serif)] text-3xl md:text-4xl lg:text-5xl text-white leading-[1.15]">
               A timeline of the things I&apos;ve written.
             </h1>
-            <p className="text-sm text-[var(--foreground-secondary)] max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-[#B3B3B3] max-w-md mx-auto leading-relaxed">
               Some weeks have a story.<br />
               Some weeks have silence.<br />
               Both belong here.
             </p>
             <div className="flex items-center justify-center gap-6 pt-2">
-              <span className="text-xs text-[var(--muted)] font-[var(--font-grotesk)]">
+              <span className="text-xs text-[#777777] font-[var(--font-grotesk)]">
                 {stories.length} {stories.length === 1 ? "story" : "stories"}
               </span>
               {years.length > 1 && (
-                <span className="text-xs text-[var(--muted)] font-[var(--font-grotesk)]">
+                <span className="text-xs text-[#777777] font-[var(--font-grotesk)]">
                   {years[years.length - 1]} — {years[0]}
                 </span>
               )}
               {totalReadingTime > 0 && (
-                <span className="text-xs text-[var(--muted)] font-[var(--font-grotesk)]">
+                <span className="text-xs text-[#777777] font-[var(--font-grotesk)]">
                   {totalReadingTime} min of reading
                 </span>
               )}
@@ -301,12 +301,12 @@ export default function WritingJourney() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="text-center mb-10"
           >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-pill">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] font-[var(--font-grotesk)]">
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#0D0D0D] border border-white/10">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#B3B3B3] font-[var(--font-grotesk)] font-medium">
                 Writing rhythm
               </span>
               <span className="w-px h-3 bg-white/20" />
-              <span className="text-xs text-[var(--foreground-secondary)]">
+              <span className="text-xs text-[#B3B3B3]">
                 {writingRhythm}
               </span>
             </div>
@@ -433,34 +433,33 @@ function OnThisDayCard({ story }: { story: Story }) {
       transition={{ delay: 0.3, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className="mb-10"
     >
-      <div className="relative overflow-hidden rounded-[28px] glass-card border border-white/15 p-6 md:p-8">
-        <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-[var(--accent)]/10 to-transparent pointer-events-none" />
+      <div className="relative overflow-hidden rounded-[28px] bg-[#0D0D0D] border border-white/10 p-6 md:p-8">
         <div className="relative z-10 flex flex-col md:flex-row items-start gap-5">
           <div className="flex-shrink-0 mt-1">
-            <Moon className="w-5 h-5 text-[var(--accent)] opacity-80" />
+            <Moon className="w-5 h-5 text-white opacity-80" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-[var(--accent)] font-[var(--font-grotesk)] mb-2 font-medium">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-[#B3B3B3] font-[var(--font-grotesk)] mb-2 font-medium">
               On this day
             </p>
-            <p className="text-xs text-[var(--muted)] mb-3">
+            <p className="text-xs text-[#777777] mb-3">
               A story from another year...
             </p>
-            <h3 className="font-[var(--font-instrument-serif)] text-xl md:text-2xl text-foreground mb-1 leading-snug">
+            <h3 className="font-[var(--font-instrument-serif)] text-xl md:text-2xl text-white mb-1 leading-snug">
               {story.title}
             </h3>
-            <p className="text-xs text-[var(--foreground-secondary)] mb-3">
+            <p className="text-xs text-[#B3B3B3] mb-3">
               {dateStr}
               {story.readingTime > 0 && <> · {story.readingTime} min read</>}
             </p>
             {story.excerpt && (
-              <p className="text-sm text-[var(--foreground-secondary)] line-clamp-2 leading-relaxed mb-4">
+              <p className="text-sm text-[#B3B3B3] line-clamp-2 leading-relaxed mb-4">
                 {story.excerpt}
               </p>
             )}
             <Link
               href={`/stories/${story.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--accent)] hover:underline transition-colors font-[var(--font-grotesk)]"
+              className="inline-flex items-center gap-1.5 text-xs text-white hover:text-neutral-300 transition-colors font-[var(--font-grotesk)]"
             >
               Read again
               <span aria-hidden="true">→</span>

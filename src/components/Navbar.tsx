@@ -183,11 +183,11 @@ export function Navbar() {
           <nav
             className={cn(
               "relative flex items-center justify-between h-[52px] sm:h-14 md:h-[58px] px-3 sm:px-5 md:px-6 rounded-full transition-all duration-300",
-              "glass-pill border border-white/20 backdrop-blur-md shadow-[0_12px_36px_rgba(9,24,37,0.3)]",
+              "glass-pill border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.6)]",
               scrolled
-                ? "bg-[#091825]/90 border-white/25 shadow-[0_16px_40px_rgba(9,24,37,0.45)]"
-                : "bg-[#091825]/50 border-white/20 hover:bg-[#091825]/70",
-              isStoryPage && "bg-[#091825]/80 backdrop-blur-md opacity-95 hover:opacity-100"
+                ? "bg-[#0A0A0A]/95 border-white/15"
+                : "bg-[#0A0A0A]/85 border-white/10 hover:bg-[#0A0A0A]/95",
+              isStoryPage && "bg-[#0A0A0A]/90 border-white/10"
             )}
           >
             {/* Left — Logo Wordmark */}
@@ -196,7 +196,7 @@ export function Navbar() {
             </div>
 
             {/* Center — Desktop Nav Links with Apple Sliding Highlight */}
-            <div className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.08] border border-white/[0.15] backdrop-blur-md">
+            <div className="hidden md:flex items-center gap-1 p-1 rounded-full bg-[#111111] border border-white/10">
               {NAV_ITEMS.map((item) => {
                 const active = isActive(item.href)
                 return (
@@ -205,16 +205,16 @@ export function Navbar() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative px-4 py-1.5 text-xs font-medium transition-colors duration-200 rounded-full focus-visible:outline-2 focus-visible:outline-[#8CCDF2] focus-visible:outline-offset-1",
+                      "relative px-4 py-1.5 text-xs font-medium transition-colors duration-200 rounded-full focus-visible:outline-2 focus-visible:outline-white/50 focus-visible:outline-offset-1",
                       active
                         ? "text-white font-semibold"
-                        : "text-[#DCE5EC] hover:text-white"
+                        : "text-[#B3B3B3] hover:text-white"
                     )}
                   >
                     {active && (
                       <motion.span
                         layoutId="navbar-pill-active"
-                        className="absolute inset-0 rounded-full bg-white/25 border border-white/40 shadow-xs -z-10 backdrop-blur-md"
+                        className="absolute inset-0 rounded-full bg-[#171717] border border-white/15 shadow-xs -z-10"
                         transition={{ type: "spring", stiffness: 450, damping: 35 }}
                       />
                     )}
@@ -228,18 +228,18 @@ export function Navbar() {
             <div className="flex items-center gap-2 shrink-0">
               {/* Admin Write Pill */}
               {adminReady && (
-                <div className="hidden sm:flex items-center gap-1.5 pl-1.5 border-l border-white/20">
+                <div className="hidden sm:flex items-center gap-1.5 pl-1.5 border-l border-white/10">
                   <Link
                     href="/dashboard"
                     aria-label="Dashboard"
                     title="Dashboard"
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#DCE5EC] hover:text-white hover:bg-white/10 transition-colors"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#B3B3B3] hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <LayoutDashboard className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href="/editor"
-                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium bg-white text-[#091825] hover:bg-[#F8FBFF] hover:shadow-[0_0_20px_rgba(140,205,242,0.4)] transition-all shadow-sm active:scale-95"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium bg-white text-black hover:bg-neutral-200 transition-all shadow-sm active:scale-95"
                   >
                     <PenSquare className="w-3 h-3" />
                     <span>Write</span>
@@ -255,7 +255,7 @@ export function Navbar() {
                 aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={drawerOpen}
                 aria-controls="mobile-nav-panel"
-                className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#8CCDF2]"
+                className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/10 bg-[#111111] text-white hover:bg-[#171717] active:scale-95 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-white/50"
               >
                 {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
@@ -275,10 +275,10 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-md md:hidden"
+              className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm md:hidden"
             />
 
-            {/* Glass Drawer Panel */}
+            {/* AMOLED Drawer Panel */}
             <motion.aside
               id="mobile-nav-panel"
               role="dialog"
@@ -291,24 +291,24 @@ export function Navbar() {
               transition={{ type: "spring", stiffness: 350, damping: 32 }}
               className="fixed top-0 inset-x-0 z-[100] p-3 sm:p-4 md:hidden pointer-events-auto overscroll-contain"
             >
-              <div className="glass-strong rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 shadow-2xl border border-white/20 bg-[#091825]/95 backdrop-blur-md max-w-md mx-auto">
-                <div className="flex items-center justify-between pb-4 border-b border-white/15">
+              <div className="rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 shadow-2xl border border-white/10 bg-[#0A0A0A] max-w-md mx-auto">
+                <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <Logo href="/" size="sm" />
                   <button
                     type="button"
                     onClick={() => setDrawerOpen(false)}
                     aria-label="Close navigation menu"
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#8CCDF2]"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white/50"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
                 <div className="py-4">
-                  <p className="text-[10px] uppercase tracking-[0.28em] text-[#8CCDF2] font-medium">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-[#B3B3B3] font-medium">
                     Digital Journal
                   </p>
-                  <p className="text-xs text-[#DCE5EC] mt-1 italic">
+                  <p className="text-xs text-[#777777] mt-1 italic">
                     Stories, thoughts and things left unsaid.
                   </p>
                 </div>
@@ -324,14 +324,14 @@ export function Navbar() {
                         href={item.href}
                         onClick={() => setDrawerOpen(false)}
                         className={cn(
-                          "flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-[#8CCDF2]",
+                          "flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-white/50",
                           active
-                            ? "bg-white/20 text-white font-semibold border border-white/30 shadow-xs"
-                            : "text-[#DCE5EC] hover:text-white hover:bg-white/10"
+                            ? "bg-[#171717] text-white font-semibold border border-white/15 shadow-xs"
+                            : "text-[#B3B3B3] hover:text-white hover:bg-[#111111]"
                         )}
                       >
                         <span className="flex items-center gap-3">
-                          <Icon className="w-4 h-4 text-[#8CCDF2]" />
+                          <Icon className="w-4 h-4 text-[#B3B3B3]" />
                           <span>{item.label}</span>
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 opacity-70" />
@@ -343,10 +343,10 @@ export function Navbar() {
                   <Link
                     href="/rss.xml"
                     onClick={() => setDrawerOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all text-[#DCE5EC] hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#8CCDF2]"
+                    className="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all text-[#B3B3B3] hover:text-white hover:bg-[#111111] focus-visible:outline-2 focus-visible:outline-white/50"
                   >
                     <span className="flex items-center gap-3">
-                      <Rss className="w-4 h-4 text-[#8CCDF2]" />
+                      <Rss className="w-4 h-4 text-[#B3B3B3]" />
                       <span>RSS Feed</span>
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 opacity-70" />
@@ -355,18 +355,18 @@ export function Navbar() {
 
                 {/* Mobile Admin Section */}
                 {adminReady && (
-                  <div className="mt-4 pt-4 border-t border-white/15 flex items-center gap-2">
+                  <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
                     <Link
                       href="/dashboard"
                       onClick={() => setDrawerOpen(false)}
-                      className="flex-1 text-center py-2.5 rounded-xl border border-white/20 text-xs font-medium text-white hover:bg-white/10 transition-colors"
+                      className="flex-1 text-center py-2.5 rounded-xl border border-white/10 text-xs font-medium text-white hover:bg-white/10 transition-colors"
                     >
                       Dashboard
                     </Link>
                     <Link
                       href="/editor"
                       onClick={() => setDrawerOpen(false)}
-                      className="flex-1 text-center py-2.5 rounded-xl bg-white text-[#091825] text-xs font-medium hover:bg-[#F8FBFF] transition-colors"
+                      className="flex-1 text-center py-2.5 rounded-xl bg-white text-black text-xs font-medium hover:bg-neutral-200 transition-colors"
                     >
                       Write Story
                     </Link>

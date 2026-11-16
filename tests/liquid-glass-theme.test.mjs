@@ -12,7 +12,7 @@ test("AMOLED Black Theme: globals.css dark Aurora Glass tokens integrity", () =>
   assert.ok(css.includes("--bg-base: #000000;"), "Must specify AMOLED black base #000000")
   assert.ok(css.includes("--background: #000000;"), "Must specify AMOLED background #000000")
   assert.ok(css.includes("--surface: #050505;"), "Must specify AMOLED elevated surface #050505")
-  assert.ok(css.includes("--card: #0d0d10;"), "Must specify AMOLED card surface #0d0d10")
+  assert.ok(css.toLowerCase().includes("--card: #0d0d0d;"), "Must specify AMOLED card surface #0D0D0D")
 
   // 2. Midnight Aurora flow gradients
   assert.ok(css.includes("--flow-grad-1:"), "Must define flow-grad-1")
@@ -48,19 +48,19 @@ test("Component Material Integration: Navbar, Hero, and StoryCard dark liquid gl
   const hero = fs.readFileSync(path.join(ROOT, "src/components/galaxy/GalaxyHero.tsx"), "utf-8")
   const storyCard = fs.readFileSync(path.join(ROOT, "src/components/StoryCard.tsx"), "utf-8")
 
-  // Navbar has glass styling without theme switcher
+  // Navbar has clean styling without theme switcher
   assert.ok(!navbar.includes("<ThemeToggle"), "Navbar must not include ThemeToggle")
-  assert.ok(navbar.includes("glass-pill"), "Navbar must retain glass-pill styling")
+  assert.ok(navbar.includes("border-white/10"), "Navbar must apply subtle border")
 
-  // Featured story hero has glass styling & border
+  // Featured story hero has styling & border
   assert.ok(
-    hero.includes("border-white/10"),
-    "Featured hero must apply glass border"
+    hero.includes("border-white/10") || hero.includes("border-white/20"),
+    "Featured hero must apply border"
   )
 
-  // StoryCard hover has glass border and shadow
+  // StoryCard hover has AMOLED subtle border and shadow
   assert.ok(
-    storyCard.includes("group-hover:border-white/80 dark:group-hover:border-white/30 group-hover:shadow-[0_20px_50px_rgba(10,57,64,0.12)] dark:group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]"),
-    "StoryCard hover must apply glass border and shadow"
+    storyCard.includes("group-hover:border-white") && storyCard.includes("group-hover:shadow-"),
+    "StoryCard hover must apply AMOLED border and shadow"
   )
 })

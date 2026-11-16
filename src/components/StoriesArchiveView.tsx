@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 import type { Story } from "@/types"
 
 function SkeletonCard() {
-  return <div className="aspect-[4/5] min-h-[420px] rounded-[28px] skeleton border border-white/15" />
+  return <div className="aspect-[4/5] min-h-[420px] rounded-[28px] bg-[#0D0D0D] border border-white/10 animate-pulse" />
 }
 
 export function StoriesArchiveView() {
@@ -99,7 +99,7 @@ export function StoriesArchiveView() {
   }, [stories, selectedCategory, favoriteIds, searchQuery])
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-[#000000]">
       <ReadingProgress />
       <Navbar />
 
@@ -112,18 +112,18 @@ export function StoriesArchiveView() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-10 md:mb-12"
           >
-            <p className="text-[10px] uppercase tracking-[0.32em] text-[#8CCDF2] font-semibold mb-3">
+            <p className="text-[10px] uppercase tracking-[0.32em] text-[#B3B3B3] font-semibold mb-3">
               The Archive
             </p>
             <h1 className="text-4xl md:text-5.5xl text-white font-[var(--font-instrument-serif)] tracking-tight drop-shadow-sm">
               Stories
             </h1>
-            <p className="text-sm md:text-base text-[#DCE5EC] mt-3.5 max-w-md mx-auto leading-relaxed">
+            <p className="text-sm md:text-base text-[#B3B3B3] mt-3.5 max-w-md mx-auto leading-relaxed">
               Every page of this journal, waiting to be read.
             </p>
           </motion.div>
 
-          {/* Frosted Glass Filter & Search Bar */}
+          {/* Filter & Search Bar */}
           {!loading && stories.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -133,7 +133,7 @@ export function StoriesArchiveView() {
             >
               {/* Search Capsule */}
               <div className="relative w-full max-w-sm">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-3)] pointer-events-none" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777777] pointer-events-none" />
                 <input
                   type="search"
                   name="q"
@@ -143,13 +143,13 @@ export function StoriesArchiveView() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search stories, excerpts, ideas..."
-                  className="w-full h-11 pl-11 pr-9 rounded-full glass border border-white/20 text-xs text-foreground placeholder:text-[var(--text-3)] outline-none focus:border-[#8CCDF2]/60 font-[var(--font-grotesk)] transition-colors shadow-sm"
+                  className="w-full h-11 pl-11 pr-9 rounded-full bg-[#0D0D0D] border border-white/10 text-xs text-white placeholder:text-[#777777] outline-none focus:border-white/30 font-[var(--font-grotesk)] transition-colors shadow-sm"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-3)] hover:text-foreground p-0.5"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#777777] hover:text-white p-0.5"
                     aria-label="Clear search"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -157,16 +157,16 @@ export function StoriesArchiveView() {
                 )}
               </div>
 
-              {/* Category Pills Glass Container */}
-              <div className="p-1.5 rounded-full glass border border-white/20 shadow-md flex items-center justify-center gap-1 flex-wrap max-w-3xl">
+              {/* Category Pills Container */}
+              <div className="p-1.5 rounded-full bg-[#0A0A0A] border border-white/10 shadow-md flex items-center justify-center gap-1 flex-wrap max-w-3xl">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("all")}
                   className={cn(
                     "relative px-4 py-1.5 rounded-full text-xs font-medium transition-all font-[var(--font-grotesk)] cursor-pointer",
                     selectedCategory === "all"
-                      ? "bg-foreground text-background shadow-sm font-semibold"
-                      : "text-[var(--text-2)] hover:text-foreground hover:bg-white/10"
+                      ? "bg-white text-black shadow-sm font-semibold"
+                      : "text-[#B3B3B3] hover:text-white hover:bg-[#171717]"
                   )}
                 >
                   All ({stories.length})
@@ -183,8 +183,8 @@ export function StoriesArchiveView() {
                       className={cn(
                         "relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all font-[var(--font-grotesk)] cursor-pointer",
                         active
-                          ? "bg-foreground text-background shadow-sm font-semibold"
-                          : "text-[var(--text-2)] hover:text-foreground hover:bg-white/10"
+                          ? "bg-white text-black shadow-sm font-semibold"
+                          : "text-[#B3B3B3] hover:text-white hover:bg-[#171717]"
                       )}
                     >
                       {cat} ({count})
@@ -199,8 +199,8 @@ export function StoriesArchiveView() {
                     className={cn(
                       "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all font-[var(--font-grotesk)] cursor-pointer",
                       selectedCategory === "favorites"
-                        ? "bg-[#8CCDF2] text-[#091825] shadow-sm font-semibold"
-                        : "text-[var(--text-2)] hover:text-foreground hover:bg-white/10"
+                        ? "bg-white text-black shadow-sm font-semibold"
+                        : "text-[#B3B3B3] hover:text-white hover:bg-[#171717]"
                     )}
                   >
                     <Heart className="w-3 h-3" fill={selectedCategory === "favorites" ? "currentColor" : "none"} />
@@ -222,13 +222,13 @@ export function StoriesArchiveView() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center py-20 glass-card rounded-[32px] max-w-md mx-auto p-8 border border-white/20 shadow-xl"
+              className="text-center py-20 bg-[#0D0D0D] rounded-[32px] max-w-md mx-auto p-8 border border-white/10 shadow-xl"
             >
-              <BookOpen className="w-10 h-10 text-[var(--muted)] mx-auto mb-4 opacity-50" />
-              <h3 className="text-xl font-[var(--font-instrument-serif)] text-foreground">
+              <BookOpen className="w-10 h-10 text-[#777777] mx-auto mb-4 opacity-50" />
+              <h3 className="text-xl font-[var(--font-instrument-serif)] text-white">
                 No stories found
               </h3>
-              <p className="text-xs text-[var(--text-3)] mt-2 font-[var(--font-source-serif)]">
+              <p className="text-xs text-[#777777] mt-2 font-[var(--font-source-serif)]">
                 Try clearing your search or filter to view the complete journal.
               </p>
               <button
@@ -237,7 +237,7 @@ export function StoriesArchiveView() {
                   setSelectedCategory("all")
                   setSearchQuery("")
                 }}
-                className="mt-6 px-5 py-2.5 rounded-full border border-white/20 text-xs text-foreground hover:bg-white/10 font-[var(--font-grotesk)] cursor-pointer transition-colors"
+                className="mt-6 px-5 py-2.5 rounded-full border border-white/10 text-xs text-white hover:bg-[#171717] font-[var(--font-grotesk)] cursor-pointer transition-colors"
               >
                 Reset filters
               </button>

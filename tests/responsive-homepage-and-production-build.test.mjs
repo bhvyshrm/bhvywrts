@@ -89,20 +89,22 @@ test("Mobile Performance: No excessive blur, no scroll transform springs", () =>
   assert.ok(!home.includes("useScroll"), "HomeContent must not attach scroll physics")
   assert.ok(!home.includes("useSpring"), "HomeContent must not use spring inertia on scroll")
 
-  // Mobile blur reduction
-  assert.ok(css.includes("@media (max-width: 767px)"), "Must optimize glass for mobile")
-  assert.ok(css.includes("backdrop-filter: blur(8px)"), "Must reduce blur to 8px on mobile")
+  // Mobile blur reduction / elimination for AMOLED efficiency
+  assert.ok(css.includes("@media (max-width: 767px)"), "Must optimize surfaces for mobile")
+  assert.ok(css.includes("backdrop-filter: none;"), "Must eliminate blur on mobile for smooth performance")
 })
 
-test("Theme Separation: Stationary coastal wallpaper on home vs AMOLED black on story pages", () => {
+test("AMOLED Black Theme: Complete #000000 consistency across homepage and story pages", () => {
   const bg = fs.readFileSync(path.join(ROOT, "src/components/galaxy/GalaxyBackground.tsx"), "utf-8")
   const ambient = fs.readFileSync(path.join(ROOT, "src/components/AmbientBackground.tsx"), "utf-8")
   const storyDetail = fs.readFileSync(path.join(ROOT, "src/components/StoryDetailView.tsx"), "utf-8")
 
-  // Home stationary background
-  assert.ok(bg.includes("bhvy-coastal-fixed-bg"), "Homepage must use stationary coastal fixed background")
+  // Home AMOLED background
+  assert.ok(bg.includes("bg-[#000000]"), "Homepage must use pure AMOLED black background")
+
+  // Ambient returns null for zero background rendering overhead
+  assert.ok(ambient.includes("return null"), "AmbientBackground must return null to prevent leftover wallpaper")
 
   // Story page pure black
-  assert.ok(ambient.includes('pathname.startsWith("/stories/")'), "Ambient must detect story pages")
   assert.ok(storyDetail.includes('document.documentElement.style.backgroundColor = "#000000"'), "Story page must lock to pure AMOLED black")
 })

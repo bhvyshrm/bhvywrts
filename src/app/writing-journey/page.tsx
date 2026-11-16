@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function WritingJourneyPage() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-[#000000]">
       <Navbar />
       <main id="main-content">
         <WritingJourney />

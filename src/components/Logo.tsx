@@ -28,13 +28,13 @@ export function Logo({ href, size = "md", className, shine = false }: LogoProps)
     >
       <span
         className={cn(
-          "transition-colors duration-300 text-white group-hover/logo:text-[#F8FBFF]",
+          "transition-colors duration-300 text-white group-hover/logo:text-white",
           shine && "gradient-shine"
         )}
       >
         bhvy
       </span>
-      <span className="text-[#8CCDF2] transition-transform duration-300 inline-block group-hover/logo:scale-125 group-hover/logo:drop-shadow-[0_0_10px_rgba(140,205,242,0.85)] ml-0.5 font-bold">
+      <span className="text-white transition-transform duration-300 inline-block group-hover/logo:scale-110 ml-0.5 font-bold">
         .
       </span>
     </span>
@@ -45,7 +45,7 @@ export function Logo({ href, size = "md", className, shine = false }: LogoProps)
       <Link
         href={href}
         aria-label="bhvy. — home"
-        className="inline-block focus-visible:outline-2 focus-visible:outline-[#8CCDF2] focus-visible:outline-offset-2 rounded-sm"
+        className="inline-block focus-visible:outline-2 focus-visible:outline-white/50 focus-visible:outline-offset-2 rounded-sm"
       >
         {logoText}
       </Link>

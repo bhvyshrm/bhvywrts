@@ -6,146 +6,132 @@
 .dark {
   --radius: 0.875rem;
 
-  /* AMOLED Pure Black & Coastal Foundation */
+  /* AMOLED Pure Black Foundation */
   --bg-base: #000000;
   --background: #000000;
 
-  /* Coastal & AMOLED Elevated Surfaces */
+  /* True AMOLED-Black Design System Surfaces */
   --surface: #050505;
-  --surface-secondary: #0a0a0c;
-  --surface-elevated: #0d0d10;
-  --card: #0d0d10;
-  --card-hover: #123d5a;
-  --card-secondary: #0a0a0c;
+  --surface-secondary: #0A0A0A;
+  --surface-elevated: #111111;
+  --card: #0D0D0D;
+  --card-hover: #171717;
+  --card-secondary: #0A0A0A;
 
-  /* Coastal Landscape Primary Colors */
-  --ocean-blue: #176B9C;
-  --coastal-deep: #123D5A;
-  --sky-blue: #8CCDF2;
-  --cloud-white: #F8FBFF;
+  /* Clean AMOLED Typography Palette */
+  --primary-text: #FFFFFF;
+  --foreground: #FFFFFF;
+  --foreground-secondary: #B3B3B3;
+  --secondary-text: #B3B3B3;
+  --muted: #777777;
+  --muted-metadata: #777777;
+  --text: #FFFFFF;
+  --text-2: #B3B3B3;
+  --text-3: #777777;
+
+  /* Subtle AMOLED Borders */
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Monochrome & Pure Accents */
   --warm-white: #FFFFFF;
-  --silver: #DCE5EC;
-  --muted-slate: #667B8C;
+  --warm-ivory: #FFFFFF;
+  --ivory: #FFFFFF;
+  --lavender: #FFFFFF;
+  --soft-violet: #B3B3B3;
+  --electric-lavender: #FFFFFF;
+  --orchid: #FFFFFF;
+  --rose: #B3B3B3;
+  --blush: #B3B3B3;
+  --cyan-muted: #B3B3B3;
+  --accent: #FFFFFF;
+  --accent-2: #B3B3B3;
+  --accent-foreground: #000000;
+  --primary: #FFFFFF;
+  --primary-foreground: #000000;
+  --secondary: #0A0A0A;
+  --secondary-foreground: #FFFFFF;
+  --ring: rgba(255, 255, 255, 0.25);
 
-  /* Coastal Apple Glass Surfaces */
-  --glass-white: rgba(255, 255, 255, 0.16);
-  --glass-strong-fill: rgba(255, 255, 255, 0.24);
-  --glass-dark-fill: rgba(9, 24, 37, 0.28);
-  --glass-border-coastal: rgba(255, 255, 255, 0.32);
+  /* Clean Neutral Flow Tokens */
+  --flow-grad-1: none;
+  --flow-grad-2: none;
+  --flow-grad-3: none;
+  --flow-grad-4: none;
+  --flow-grad-refraction: none;
+  --flow-vignette: none;
+  --flow-noise-opacity: 0;
 
-  /* iOS Editorial Typography Palette */
-  --primary-text: #ffffff;
-  --foreground: #f8fbff;
-  --foreground-secondary: #dce5ec;
-  --secondary-text: #dce5ec;
-  --muted: #667b8c;
-  --muted-metadata: #667b8c;
-  --text: #ffffff;
-  --text-2: #dce5ec;
-  --text-3: #8ccdf2;
+  /* AMOLED Surface Tokens */
+  --glass-fill: #0D0D0D;
+  --glass-fill-strong: #111111;
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
 
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.15);
-  --border-strong: rgba(255, 255, 255, 0.32);
-  --border-subtle: rgba(255, 255, 255, 0.10);
+  /* Liquid Glass Tokens mapped to AMOLED */
+  --liquid-glass-bg: #0A0A0A;
+  --liquid-glass-border: rgba(255, 255, 255, 0.10);
+  --liquid-glass-border-hover: rgba(255, 255, 255, 0.20);
+  --liquid-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --liquid-glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
 
-  /* Accents — Coastal Blue & Pure White (Purple Removed) */
-  --lavender: #8ccdf2;
-  --soft-violet: #176b9c;
-  --electric-lavender: #8ccdf2;
-  --orchid: #8ccdf2;
-  --warm-ivory: #ffffff;
-  --ivory: #ffffff;
-  --rose: #8ccdf2;
-  --blush: #dce5ec;
-  --cyan-muted: #176b9c;
-  --accent: #8ccdf2;
-  --accent-2: #176b9c;
-  --accent-foreground: #091825;
-  --primary: #8ccdf2;
-  --primary-foreground: #091825;
-  --secondary: #123d5a;
-  --secondary-foreground: #ffffff;
-  --ring: rgba(140, 205, 242, 0.45);
+  /* Neutral Ambient Tokens */
+  --glow: rgba(255, 255, 255, 0.05);
+  --moon-glow: rgba(255, 255, 255, 0.06);
+  --star-color: rgba(255, 255, 255, 0.4);
+  --noise-opacity: 0;
 
-  /* Restrained Atmospheric Ambient Gradients */
-  --flow-grad-1: radial-gradient(ellipse 65% 55% at 45% 45%, rgba(23, 107, 156, 0.16) 0%, rgba(140, 205, 242, 0.05) 42%, transparent 75%);
-  --flow-grad-2: radial-gradient(ellipse 60% 55% at 55% 45%, rgba(140, 205, 242, 0.12) 0%, rgba(18, 61, 90, 0.08) 45%, transparent 72%);
-  --flow-grad-3: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(23, 107, 156, 0.10) 0%, rgba(140, 205, 242, 0.04) 40%, transparent 75%);
-  --flow-grad-4: radial-gradient(ellipse 75% 55% at 50% 55%, rgba(18, 61, 90, 0.18) 0%, transparent 75%);
-  --flow-grad-refraction: radial-gradient(ellipse 70% 45% at 40% 40%, rgba(140, 205, 242, 0.14) 0%, transparent 70%);
-  --flow-vignette: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 40%, #000000 100%);
-  --flow-noise-opacity: 0.015;
+  /* Ambient stops */
+  --ambient-1: transparent;
+  --ambient-2: transparent;
+  --ambient-3: transparent;
 
-  /* Coastal Apple Glass Material Tokens */
-  --glass-fill: rgba(255, 255, 255, 0.14);
-  --glass-fill-strong: rgba(255, 255, 255, 0.22);
-  --glass-border: rgba(255, 255, 255, 0.28);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --glass-shadow: 0 20px 60px rgba(9, 24, 37, 0.45);
-
-  /* Galaxy Liquid Glass Tokens */
-  --liquid-glass-bg: rgba(9, 24, 37, 0.55);
-  --liquid-glass-border: rgba(255, 255, 255, 0.22);
-  --liquid-glass-border-hover: rgba(140, 205, 242, 0.5);
-  --liquid-glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
-  --liquid-glass-shadow: 0 20px 50px rgba(9, 24, 37, 0.5);
-
-  /* Ambient Glow */
-  --glow: rgba(140, 205, 242, 0.18);
-  --moon-glow: rgba(140, 205, 242, 0.12);
-  --star-color: rgba(255, 255, 255, 0.65);
-  --noise-opacity: 0.015;
-
-  /* Ambient gradient stops */
-  --ambient-1: rgba(23, 107, 156, 0.12);
-  --ambient-2: rgba(18, 61, 90, 0.10);
-  --ambient-3: rgba(140, 205, 242, 0.08);
-
-  /* Logo gradient — crisp warm white into coastal sky blue */
-  --gradient-logo: linear-gradient(135deg, #ffffff 0%, #dce5ec 45%, #8ccdf2 100%);
+  /* Logo gradient — elegant pure white */
+  --gradient-logo: linear-gradient(135deg, #FFFFFF 0%, #D4D4D4 50%, #FFFFFF 100%);
   --gradient-shine: linear-gradient(
     100deg,
     rgba(255, 255, 255, 0) 30%,
-    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0.8) 50%,
     rgba(255, 255, 255, 0) 70%
   );
 
   /* Reading prose */
-  --reading-text: rgba(248, 251, 255, 0.94);
-  --reading-heading: #ffffff;
-  --reading-strong: #ffffff;
-  --reading-blockquote: rgba(140, 205, 242, 0.9);
-  --reading-muted: #667b8c;
-  --reading-code-bg: rgba(9, 24, 37, 0.6);
+  --reading-text: #E6E6E6;
+  --reading-heading: #FFFFFF;
+  --reading-strong: #FFFFFF;
+  --reading-blockquote: #B3B3B3;
+  --reading-muted: #777777;
+  --reading-code-bg: #111111;
 
   /* Shadows */
-  --card-hover-shadow: 0 24px 60px rgba(9, 24, 37, 0.4), 0 0 24px rgba(140, 205, 242, 0.15);
-  --card-lift-shadow: 0 32px 72px rgba(9, 24, 37, 0.5), 0 0 36px rgba(140, 205, 242, 0.2);
+  --card-hover-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --card-lift-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
 
   /* Selection + scrollbars */
-  --selection-bg: rgba(23, 107, 156, 0.35);
-  --selection-text: #ffffff;
-  --scrollbar-thumb: rgba(255, 255, 255, 0.25);
-  --scrollbar-thumb-hover: rgba(140, 205, 242, 0.5);
-  --skeleton-mid: rgba(255, 255, 255, 0.08);
-  --skeleton-high: rgba(255, 255, 255, 0.15);
+  --selection-bg: rgba(255, 255, 255, 0.20);
+  --selection-text: #FFFFFF;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.35);
+  --skeleton-mid: rgba(255, 255, 255, 0.05);
+  --skeleton-high: rgba(255, 255, 255, 0.10);
 
   color-scheme: dark;
 
-  /* Moods — Coastal Palette */
-  --mood-dreams: #8ccdf2;
-  --mood-moonlight: #176b9c;
-  --mood-silence: #667b8c;
-  --mood-nature: #34d399;
-  --mood-heartbreak: #8ccdf2;
-  --mood-hope: #8ccdf2;
-  --mood-philosophy: #176b9c;
-  --mood-rain: #123d5a;
-  --mood-nostalgia: #dce5ec;
-  --mood-calm: #176b9c;
-  --mood-mystery: #123d5a;
-  --mood-adventure: #8ccdf2;
+  /* Moods */
+  --mood-dreams: #B3B3B3;
+  --mood-moonlight: #FFFFFF;
+  --mood-silence: #777777;
+  --mood-nature: #FFFFFF;
+  --mood-heartbreak: #B3B3B3;
+  --mood-hope: #FFFFFF;
+  --mood-philosophy: #B3B3B3;
+  --mood-rain: #777777;
+  --mood-nostalgia: #B3B3B3;
+  --mood-calm: #FFFFFF;
+  --mood-mystery: #777777;
+  --mood-adventure: #FFFFFF;
 }
 
 
@@ -191,12 +177,12 @@
   }
 
   html {
-    background: var(--background);
+    background-color: #000000;
     color-scheme: dark;
   }
 
   html.intro-active {
-    background-color: #050505 !important;
+    background-color: #000000 !important;
   }
 
   html.intro-active body {
@@ -206,34 +192,11 @@
   body {
     @apply text-foreground antialiased;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
-    background-color: transparent;
+    background-color: #000000;
+    color: #ffffff;
     overflow-x: hidden;
-    transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     min-height: 100vh;
-  }
-
-  /* Fixed Stationary Coastal Background (Scenic Pages) */
-  .bhvy-coastal-fixed-bg {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    background-image: url("/images/bhvy-coastal-background.webp");
-    background-size: cover;
-    background-position: center 50%;
-    background-repeat: no-repeat;
-    pointer-events: none;
-    z-index: 0;
-    transform: none !important;
-  }
-
-  @media (max-width: 767px) {
-    .bhvy-coastal-fixed-bg {
-      background-image: url("/images/bhvy-coastal-background-mobile.webp");
-      background-position: center 40%;
-    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -263,46 +226,34 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgba(140, 205, 242, 0.6);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
     outline-offset: 2px;
     border-radius: 4px;
   }
 }
 
-/* ---------- Surfaces & Coastal Apple Glass ---------- */
+/* ---------- Surfaces & AMOLED Black Cards ---------- */
 
-/* Coastal Glass Utilities */
+/* AMOLED Black Utility Classes */
 .coastal-glass {
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 16px 40px rgba(9, 24, 37, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+  background: var(--card);
+  border: 1px solid var(--border);
 }
 
 .coastal-glass-strong {
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  box-shadow: 0 20px 50px rgba(9, 24, 37, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.5);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
 }
 
 .coastal-glass-dark {
-  background: rgba(9, 24, 37, 0.55);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
 }
 
 .coastal-glass-pill {
-  background: rgba(9, 24, 37, 0.60);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
   border-radius: 9999px;
-  box-shadow: 0 12px 35px rgba(9, 24, 37, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* ---------- Galaxy Responsive Spacing & Layout Utilities ---------- */
@@ -321,82 +272,59 @@
 }
 
 .glass {
-  background: var(--glass-fill);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
 }
 
 .glass-strong {
-  background: var(--glass-fill-strong);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
 }
 
 .glass-pill {
-  background: var(--glass-fill);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid var(--glass-border);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
   border-radius: 9999px;
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 .liquid-glass-pill {
-  background: var(--liquid-glass-bg);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid var(--liquid-glass-border);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
   border-radius: 9999px;
-  box-shadow: var(--liquid-glass-shadow), var(--liquid-glass-highlight);
 }
 
 .liquid-glass-panel {
-  background: var(--liquid-glass-bg);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid var(--liquid-glass-border);
-  box-shadow: var(--liquid-glass-shadow), var(--liquid-glass-highlight);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
 }
 
 .glass-card {
-  background: var(--glass-fill);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid var(--glass-border);
-  border-radius: 28px;
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  background: var(--glass-fill-strong);
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5), var(--glass-highlight);
+  background: var(--card-hover);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .reading-glass {
-  background: rgba(9, 24, 37, 0.75);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  background: #000000;
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 767px) {
   .reading-glass {
-    /* Mobile optimization: solid high-contrast reading surface without expensive backdrop blur */
-    background: rgba(9, 24, 37, 0.94);
+    background: #000000;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border);
   }
 
   .glass,
@@ -409,8 +337,6 @@
   .liquid-glass-pill,
   .liquid-glass-panel,
   .glass-card {
-    backdrop-filter: blur(8px) saturate(130%);
-    -webkit-backdrop-filter: blur(8px) saturate(130%);
     will-change: auto !important;
   }
 }
@@ -419,11 +345,11 @@
   .glass,
   .glass-pill,
   .glass-card {
-    background: rgba(9, 24, 37, 0.90);
+    background: var(--card);
   }
   .glass-strong,
   .reading-glass {
-    background: rgba(9, 24, 37, 0.95);
+    background: var(--surface-elevated);
   }
 }
 
@@ -506,23 +432,11 @@
 /* ---------- Ambient ---------- */
 
 .noise-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  display: none;
 }
 
 .ambient-gradient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(1200px 800px at 85% -10%, var(--ambient-1), transparent 60%),
-    radial-gradient(1000px 700px at 0% 30%, var(--ambient-2), transparent 55%),
-    radial-gradient(1100px 900px at 50% 110%, var(--ambient-3), transparent 60%);
+  display: none;
 }
 
 .star {
@@ -576,14 +490,14 @@
 .reading-prose h4 { font-size: 1.18em; margin-top: 1.8em; margin-bottom: 0.5em; }
 
 .reading-prose a {
-  color: var(--orchid);
+  color: #FFFFFF;
   text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--orchid) 40%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   transition: border-color 0.25s, color 0.25s;
 }
 
 .reading-prose a:hover {
-  border-color: var(--orchid);
+  border-color: #FFFFFF;
 }
 
 .reading-prose strong {
@@ -596,7 +510,7 @@
 }
 
 .reading-prose blockquote {
-  border-left: 2px solid var(--orchid);
+  border-left: 2px solid #777777;
   padding-left: 1.5em;
   margin: 2.4em 0;
   font-style: italic;
@@ -896,56 +810,13 @@
 /* ---------- Cinematic background ---------- */
 
 .cinematic-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.cinematic-bg::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(14, 89, 99, 0.05), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 80% 80%, rgba(59, 130, 160, 0.04), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(79, 174, 181, 0.03), transparent 65%);
-  filter: blur(80px);
-  animation: cinematic-drift 30s ease-in-out infinite alternate;
-}
-
-.cinematic-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, var(--background) 100%);
-}
-
-@keyframes cinematic-drift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-2%, 1%) scale(1.02); }
-  100% { transform: translate(1%, -1%) scale(0.98); }
+  display: none;
 }
 
 /* ---------- Cursor glow ---------- */
 
 .cursor-glow {
-  position: fixed;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  background: radial-gradient(circle, rgba(255, 182, 217, 0.06) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  will-change: transform;
-}
-
-.cursor-glow.visible {
-  opacity: 1;
+  display: none;
 }
 
 /* ---------- Editorial collection card ---------- */

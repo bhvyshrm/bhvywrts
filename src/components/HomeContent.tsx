@@ -54,7 +54,7 @@ export function HomeContent() {
 
   return (
     <>
-      {/* 1. Stationary Coastal Wallpaper Background */}
+      {/* 1. AMOLED Black Background */}
       <GalaxyBackground />
 
       {/* 2. Minimal Navigation with bhvy. Brand */}

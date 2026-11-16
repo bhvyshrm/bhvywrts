@@ -53,9 +53,8 @@ test("Story Archive: Responsive grid layout", () => {
     "Must use responsive 1-col mobile, 2-col tablet, 3-col desktop grid"
   )
 
-  // 2. Fixed stationary coastal background definition in CSS
-  assert.ok(css.includes(".bhvy-coastal-fixed-bg {"), "Must define .bhvy-coastal-fixed-bg")
-  assert.ok(css.includes("position: fixed;"), "Fixed background must use position: fixed")
+  // 2. AMOLED black background definition in CSS
+  assert.ok(css.includes("background-color: #000000;"), "Must define pure AMOLED black background in globals.css")
 })
 
 test("Story Archive: Accessible card interactions and focus", () => {
