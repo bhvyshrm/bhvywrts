@@ -133,8 +133,13 @@ export default async function StoryPage({
     articleSection: story.category || undefined,
   }
 
+  type StoryRow = Story & { passwordHash?: string | null }
+  const storyRow = story as StoryRow
+
   if (isLocked) {
-    const { passwordHash: _, content: __, ...safeLockedStory } = story as any
+    const safeLockedStory = { ...storyRow }
+    delete safeLockedStory.passwordHash
+    safeLockedStory.content = ""
     return (
       <>
         <script
@@ -151,7 +156,8 @@ export default async function StoryPage({
     )
   }
 
-  const { passwordHash: _, ...safeStory } = story as any
+  const safeStory = { ...storyRow }
+  delete safeStory.passwordHash
 
   return (
     <>
@@ -160,7 +166,7 @@ export default async function StoryPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <StoryDetailView
-        initialStory={safeStory as Story}
+        initialStory={safeStory}
         slug={slug}
         allStories={allStories}
       />

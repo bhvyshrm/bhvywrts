@@ -1,12 +1,11 @@
 "use client"
 
-import { useState, useEffect, useMemo, useCallback, useRef } from "react"
+import { useState, useEffect, useMemo, useCallback, useSyncExternalStore } from "react"
 import Link from "next/link"
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import {
   ArrowLeft,
   Clock,
-  Calendar,
   Share2,
   Bookmark,
   Maximize2,
@@ -28,9 +27,10 @@ import { ReadingProgress } from "@/components/ReadingProgress"
 import { FloatingWriteButton } from "@/components/FloatingWriteButton"
 import { StoryLikeButton } from "@/components/StoryLikeButton"
 import { FeedbackDialog } from "@/components/FeedbackDialog"
+import { StoryAmbientBackground } from "@/components/StoryAmbientBackground"
 import { formatDate, cn } from "@/lib/utils"
 import { useAmbientStore } from "@/lib/store"
-import { parseStoryTags, MOOD_COLORS, type Mood } from "@/lib/constants"
+import { parseStoryTags } from "@/lib/constants"
 import type { Story } from "@/types"
 
 export interface HeadingItem {
@@ -173,6 +173,28 @@ function ShareButton({
   )
 }
 
+const BOOKMARKS_EVENT = "bhavy-bookmarks-change"
+
+function subscribeBookmarks(callback: () => void) {
+  if (typeof window === "undefined") return () => {}
+  window.addEventListener("storage", callback)
+  window.addEventListener(BOOKMARKS_EVENT, callback)
+  return () => {
+    window.removeEventListener("storage", callback)
+    window.removeEventListener(BOOKMARKS_EVENT, callback)
+  }
+}
+
+function readBookmarkedIds(): string[] {
+  if (typeof window === "undefined") return []
+  try {
+    const parsed = JSON.parse(localStorage.getItem("bhavy-bookmarks") || "[]")
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
 function BookmarkButton({
   id,
   hero = false,
@@ -180,27 +202,21 @@ function BookmarkButton({
   id: string
   hero?: boolean
 }) {
-  const [bookmarked, setBookmarked] = useState(false)
-
-  useEffect(() => {
-    if (typeof window === "undefined") return
-    try {
-      const saved = JSON.parse(localStorage.getItem("bhavy-bookmarks") || "[]")
-      setBookmarked(saved.includes(id))
-    } catch {}
-  }, [id])
+  const bookmarked = useSyncExternalStore(
+    subscribeBookmarks,
+    () => readBookmarkedIds().includes(id),
+    () => false
+  )
 
   const toggle = () => {
     try {
-      const saved: string[] = JSON.parse(
-        localStorage.getItem("bhavy-bookmarks") || "[]"
-      )
+      const saved = readBookmarkedIds()
       const next = bookmarked
-        ? saved.filter((s: string) => s !== id)
+        ? saved.filter((s) => s !== id)
         : [...saved, id]
 
       localStorage.setItem("bhavy-bookmarks", JSON.stringify(next))
-      setBookmarked(!bookmarked)
+      window.dispatchEvent(new Event(BOOKMARKS_EVENT))
     } catch {}
   }
 
@@ -278,7 +294,8 @@ function LockedStory({
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#000000] text-white">
+    <div className="min-h-screen relative overflow-x-clip bg-[#000000] text-white">
+      <StoryAmbientBackground coverImage={story.coverImage} />
       <Navbar />
 
       <main id="main-content" className="relative z-10 min-h-[calc(100vh-80px)] flex items-center justify-center px-4 sm:px-6 py-24">
@@ -393,7 +410,9 @@ function LockedStory({
         </motion.div>
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   )
 }
@@ -412,7 +431,7 @@ function StoryHero({
   onOpenFeedback: () => void
 }) {
   return (
-    <header className="relative w-full bg-[#000000] text-white pt-24 sm:pt-28 md:pt-32 pb-8 sm:pb-12 border-b border-white/10">
+    <header className="relative w-full bg-transparent text-white pt-24 sm:pt-28 md:pt-32 pb-8 sm:pb-12 border-b border-white/10">
       <div className="max-w-[1560px] 2xl:max-w-[1740px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         {/* Editorial Back to Stories Link */}
         <div className="mb-6 sm:mb-8">
@@ -512,6 +531,7 @@ function StoryHero({
               alt={story.title}
               width={1600}
               height={900}
+              decoding="async"
               className="w-full h-full object-cover"
               style={
                 tags.coverPos
@@ -680,7 +700,8 @@ export function StoryDetailView({
   }
 
   return (
-    <div className={cn("min-h-screen relative bg-[#000000] text-white", readingMode && "reading-mode")}>
+    <div className={cn("min-h-screen relative overflow-x-clip bg-[#000000] text-white", readingMode && "reading-mode")}>
+      <StoryAmbientBackground coverImage={story.coverImage} dimmed={readingMode} />
       <ReadingProgress />
       {!readingMode && <Navbar />}
 
@@ -712,7 +733,7 @@ export function StoryDetailView({
         )}
       </AnimatePresence>
 
-      <main id="main-content" className="relative">
+      <main id="main-content" className="relative z-10">
         {/* HERO */}
         {!readingMode ? (
           <StoryHero
@@ -747,7 +768,7 @@ export function StoryDetailView({
         <div className="max-w-[1560px] 2xl:max-w-[1740px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pt-8 md:pt-12 pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
             {/* LEFT COLUMN: ARTICLE READING SURFACE (65–70% width) */}
-            <div className="lg:col-span-8 min-w-0">
+            <div className={cn("min-w-0", readingMode ? "lg:col-span-12" : "lg:col-span-8")}>
               <motion.article
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -757,7 +778,7 @@ export function StoryDetailView({
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className={cn(
-                  "bg-[#000000] text-white py-2 md:py-4 relative border-0 shadow-none",
+                  "text-white py-2 md:py-4 relative border-0 shadow-none",
                   readingMode && "max-w-[780px] mx-auto"
                 )}
               >
@@ -1088,10 +1109,10 @@ export function StoryDetailView({
       </main>
 
       {!readingMode && (
-        <>
+        <div className="relative z-10">
           <Footer />
           <FloatingWriteButton />
-        </>
+        </div>
       )}
     </div>
   )

@@ -470,6 +470,7 @@
 
 .reading-prose p {
   margin-bottom: 1.75em;
+  overflow-wrap: break-word;
   word-break: break-word;
 }
 
@@ -799,6 +800,13 @@
   max-width: 720px;
 }
 
+@media (max-width: 640px) {
+  .reading-prose-large {
+    font-size: 1.18rem;
+    line-height: 1.84;
+  }
+}
+
 .reading-prose-large p {
   margin-bottom: 2em;
 }
@@ -806,6 +814,79 @@
 .reading-prose-large h1 { font-size: 2.4em; }
 .reading-prose-large h2 { font-size: 1.9em; }
 .reading-prose-large h3 { font-size: 1.5em; }
+
+/* ---------- Story Ambient Reading Background ---------- */
+
+.story-ambient-bg {
+  background-color: #000000;
+}
+
+.story-ambient-base {
+  background: linear-gradient(180deg, #050505 0%, #020202 42%, #000000 82%);
+}
+
+.story-ambient-glow {
+  background-image:
+    radial-gradient(
+      ellipse 78% 46% at 50% -4%,
+      rgba(var(--story-ambient-primary, 38, 38, 44), 0.30) 0%,
+      rgba(var(--story-ambient-primary, 38, 38, 44), 0.16) 28%,
+      rgba(var(--story-ambient-primary, 38, 38, 44), 0.05) 56%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 42% 54% at 0% 34%,
+      rgba(var(--story-ambient-secondary, 26, 26, 32), 0.18) 0%,
+      rgba(var(--story-ambient-secondary, 26, 26, 32), 0.08) 36%,
+      rgba(var(--story-ambient-tertiary, 18, 18, 22), 0.02) 62%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 42% 54% at 100% 26%,
+      rgba(var(--story-ambient-primary, 38, 38, 44), 0.16) 0%,
+      rgba(var(--story-ambient-primary, 38, 38, 44), 0.06) 36%,
+      rgba(var(--story-ambient-tertiary, 18, 18, 22), 0.02) 62%,
+      transparent 84%
+    );
+}
+
+.story-ambient-scrim {
+  background-image:
+    radial-gradient(
+      ellipse 58% 66% at 50% 54%,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.44) 48%,
+      rgba(0, 0, 0, 0.12) 76%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.15) 0%,
+      transparent 18%,
+      transparent 66%,
+      rgba(0, 0, 0, 0.68) 86%,
+      #000000 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .story-ambient-glow {
+    background-image:
+      radial-gradient(
+        ellipse 94% 34% at 50% -2%,
+        rgba(var(--story-ambient-primary, 38, 38, 44), 0.24) 0%,
+        rgba(var(--story-ambient-primary, 38, 38, 44), 0.11) 34%,
+        rgba(var(--story-ambient-primary, 38, 38, 44), 0.03) 62%,
+        transparent 84%
+      ),
+      radial-gradient(
+        ellipse 56% 36% at 100% 20%,
+        rgba(var(--story-ambient-secondary, 26, 26, 32), 0.12) 0%,
+        rgba(var(--story-ambient-secondary, 26, 26, 32), 0.04) 44%,
+        transparent 78%
+      );
+  }
+}
 
 /* ---------- Cinematic background ---------- */
 
