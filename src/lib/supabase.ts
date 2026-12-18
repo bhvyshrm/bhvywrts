@@ -33,3 +33,12 @@ export function feedbackDb() {
   return getSupabaseAdmin().from("StoryFeedback") as any
 }
 
+export function appreciationDb() {
+  return getSupabaseAdmin().from("story_appreciation") as any
+}
+
+export function appreciationTotalsDb() {
+  return getSupabaseAdmin().from("story_appreciation_totals") as any
+}
+
+

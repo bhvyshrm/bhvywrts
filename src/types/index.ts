@@ -25,6 +25,30 @@ export interface StoryLike {
   createdAt: string
 }
 
+export interface StoryAppreciation {
+  id: string
+  story_id: string
+  user_id: string | null
+  reader_id: string
+  appreciation_score: number
+  created_at: string
+  updated_at: string
+}
+
+export interface StoryAppreciationTotals {
+  story_id: string
+  total_appreciation: number
+  submission_count: number
+  updated_at: string
+}
+
+export interface StoryAppreciationState {
+  totalAppreciation: number
+  submissionCount: number
+  alreadySubmitted: boolean
+  userScore: number | null
+}
+
 export type FeedbackStatus = "unread" | "read" | "archived"
 
 export interface StoryFeedback {
