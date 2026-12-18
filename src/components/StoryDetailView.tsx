@@ -26,6 +26,7 @@ import { Footer } from "@/components/Footer"
 import { ReadingProgress } from "@/components/ReadingProgress"
 import { FloatingWriteButton } from "@/components/FloatingWriteButton"
 import { StoryLikeButton } from "@/components/StoryLikeButton"
+import { StoryAppreciationMeter } from "@/components/StoryAppreciationMeter"
 import { FeedbackDialog } from "@/components/FeedbackDialog"
 import { StoryAmbientBackground } from "@/components/StoryAmbientBackground"
 import { formatDate, cn } from "@/lib/utils"
@@ -791,6 +792,14 @@ export function StoryDetailView({
                   dangerouslySetInnerHTML={{
                     __html: enhancedHtml || "",
                   }}
+                />
+
+                {/* Compact Story Appreciation Meter */}
+                <StoryAppreciationMeter
+                  key={story.slug}
+                  slug={story.slug}
+                  coverImage={story.coverImage}
+                  tagAccent={tags.accent}
                 />
 
                 {/* Minimal Editorial Signature */}
