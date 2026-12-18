@@ -926,6 +926,70 @@
   transform: scale(1.04);
 }
 
+/* ---------- Story Appreciation Meter Slider ---------- */
+
+.appreciation-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.appreciation-slider:disabled {
+  cursor: default;
+}
+
+.appreciation-slider:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+.appreciation-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.appreciation-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--meter-accent, #d4d4d8);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.75);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.appreciation-slider:not(:disabled):hover::-webkit-slider-thumb,
+.appreciation-slider:not(:disabled):active::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.appreciation-slider::-moz-range-track {
+  height: 6px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.appreciation-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid var(--meter-accent, #d4d4d8);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.75);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.appreciation-slider:not(:disabled):hover::-moz-range-thumb,
+.appreciation-slider:not(:disabled):active::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
